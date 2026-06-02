@@ -1,0 +1,8 @@
+create database club;
+use club;
+
+create table usuario(
+	id int primary key auto_increment,
+    nome char (50),
+    senha char (50)
+);
