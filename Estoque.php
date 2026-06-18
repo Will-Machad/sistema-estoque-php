@@ -1,7 +1,6 @@
 <?php
 include_once('Conexao.php');
 include_once('Produto.php');
-
 class Estoque {
 
     public function addProduto($produto) {
@@ -26,7 +25,7 @@ class Estoque {
         mysqli_query(
             $conexao,
             "UPDATE produto
-             SET quantidade = quantidade - $quantidade
+             SET quantidade = $quantidade, valor = valor
              WHERE id = $id"
         ) or die(mysqli_error($conexao));
     }

@@ -1,19 +1,33 @@
-<?php		
-	include_once ('conexao.php');
+<?php	
+include_once ('conexao.php');
+include_once ('Usuario.php');
+	
+class CadastrarUsuario {	
+	
+	
+
+    public function cadastrarUsuario($usuario) {
+
+		global $conexao;
+	
+		$nome = $usuario->getNome();
+		$senha = $usuario->getSenha();
+	
+		mysqli_query(
+			$conexao,
+			"INSERT INTO usuario (nome, senha)
+			 VALUES ('$nome', '$senha')"
+		) or die(mysqli_error($conexao));
+		
+	}	
 					
-	//criando variaveis que vao receber formulario
-					
-	$nome = $_POST['nome'];
-	$senha = $_POST['senha'];
-					
-	//inserindo dados no banco
-					
-	$insere = mysqli_query($conexao, "insert into usuario (nome,senha) values ('$nome', '$senha');") or die("erro ao inserir o paciente");
+	
+}
 
 ?>
 <html>
 <head>
- <!-- <link rel="stylesheet" href="estilo.css"> -->
+
 </head>
 	<body>
 		
@@ -32,10 +46,12 @@
 				<input type="password" name="senha">
 
 				<input type="submit" value="Cadastrar">
+					
 				
 		
 		</form>		
 		  </div>
 	</body>
+	
 </html>
 

@@ -6,3 +6,10 @@ create table usuario(
     nome char (50),
     senha char (50)
 );
+
+create table produto(
+id int auto_increment primary key,
+nome char (50),
+quantidade int,
+valor decimal (10,2)
+);
