@@ -34,10 +34,14 @@ include_once("conexao.php");
                 echo "Usuario ou senha incorretos";
             }else{
                 echo "Bem Vindo $usuario";
+                echo "<script>
+                    setTimeout(function() {
+                        window.location.href = 'home.html';
+                    }, 2000); // 2000 ms = 2 segundos
+                </script>";
+                }
 
-            }
-
-            $conexao->close();
+            
         ?>
     </body> 
 </html>

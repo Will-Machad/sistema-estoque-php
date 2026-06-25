@@ -1,38 +1,12 @@
-<?php	
-include_once ('conexao.php');
-include_once ('Usuario.php');
-	
-class CadastrarUsuario {	
-	
-	
 
-    public function cadastrarUsuario($usuario) {
-
-		global $conexao;
-	
-		$nome = $usuario->getNome();
-		$senha = $usuario->getSenha();
-	
-		mysqli_query(
-			$conexao,
-			"INSERT INTO usuario (nome, senha)
-			 VALUES ('$nome', '$senha')"
-		) or die(mysqli_error($conexao));
-		
-	}	
-					
-	
-}
-
-?>
 <html>
 <head>
-
+  <link rel="stylesheet" href="estilo.css">
 </head>
 	<body>
 		
 		
-		<form action = "cadastrar.php" method = "POST">
+		<form action = "usuario.php" method = "POST">
 		  <div class="principal">
 			<div id="titulo">
 			  <h1>Cadastro de usuarios</h1>
@@ -46,12 +20,11 @@ class CadastrarUsuario {
 				<input type="password" name="senha">
 
 				<input type="submit" value="Cadastrar">
-					
+				
 				
 		
 		</form>		
 		  </div>
 	</body>
-	
 </html>
 

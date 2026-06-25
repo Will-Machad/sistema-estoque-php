@@ -35,6 +35,7 @@ $resultado = $estoque->listarProdutos();
 <html>
 <head>
     <title>Estoque</title>
+    <link rel="stylesheet" type="text/css" href="estilo.css">
 </head>
 <body>
     <div class="homeEstoque">
